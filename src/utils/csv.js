@@ -41,7 +41,12 @@ export function parseCsv(text) {
 
 export function detectColumn(headers, candidates) {
   const lower = headers.map((header) => header.toLowerCase());
-  const matchIndex = lower.findIndex((header) => candidates.includes(header));
-  if (matchIndex === -1) return null;
-  return headers[matchIndex];
+  // Iterate over candidates in order of preference
+  for (const candidate of candidates) {
+    const matchIndex = lower.findIndex((header) => header === candidate);
+    if (matchIndex !== -1) {
+      return headers[matchIndex];
+    }
+  }
+  return null;
 }

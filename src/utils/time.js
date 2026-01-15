@@ -12,6 +12,10 @@ export function getTimeValue(date) {
 }
 
 export function formatDuration(totalSec) {
+  // Handle invalid inputs
+  if (totalSec < 0 || Number.isNaN(totalSec)) {
+    return '00:00';
+  }
   const minutes = Math.floor(totalSec / 60);
   const seconds = Math.floor(totalSec % 60);
   return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
@@ -32,7 +36,10 @@ export function parseDuration(value) {
   const trimmed = value.trim();
   if (!trimmed) return null;
   if (trimmed.includes(':')) {
-    const [minPart, secPart] = trimmed.split(':');
+    const parts = trimmed.split(':');
+    // Only allow mm:ss format (exactly 2 parts)
+    if (parts.length !== 2) return null;
+    const [minPart, secPart] = parts;
     const minutes = Number(minPart);
     const seconds = Number(secPart);
     if (Number.isNaN(minutes) || Number.isNaN(seconds)) return null;
